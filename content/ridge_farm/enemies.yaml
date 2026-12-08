@@ -1,0 +1,22 @@
+# Enemy soldier cards for Ridge Farm (original content).
+# table: rows keyed by column (Condition number, special-reaction letter, or S = self-preservation);
+#        each row maps die ranges to an action paragraph number.
+# S column is used whenever the Enemy is in, or adjacent to, a hex with an active Friendly soldier,
+# regardless of LOS (6/8). S beats Condition and Special Reaction columns.
+enemies:
+  7:
+    letter: Q
+    type: Rifleman
+    activation_vp: 1
+    IN: 2
+    PC: 3
+    WS: 0
+    MPA: 4
+    DS: 1
+    weapons: [rifle]
+    table:
+      1: {"0-2": 801, "3-6": 802, "7-8": 805, "9": 803}
+      2: {"0-4": 804, "5-9": 802}
+      S: {"0-3": 802, "4-9": 804}
+    notes: "On first turn after activation, use 802."
+    first_turn_para: 802

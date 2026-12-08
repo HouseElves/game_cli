@@ -1,0 +1,5 @@
+# DS = wounds a soldier can absorb (stand-in fire, SPEC §14).
+# Two-man scout team for Ridge Farm. Also creatable interactively with `recruit` (SPEC 8.1).
+squad:
+  A: {name: Sgt. Rourke, IN: 3, PC: 5, WS: 1, MPA: 4, DS: 2, commander: true, weapons: [smg]}
+  B: {name: Pvt. Lindqvist, IN: 2, PC: 3, WS: 0, MPA: 5, DS: 1, weapons: [rifle]}

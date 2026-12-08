@@ -1,0 +1,23 @@
+# Original synthetic Ridge Farm content, staged ranged-combat demonstration.
+load ridge_farm
+rules fire ranged
+squad load
+A enter A3
+B enter A4
+gm place A C2
+gm place B C4
+gm activate 7 E2 crouch
+gm dice 1 2 9 5
+gm rounds friendly
+# A wounds Q; B incapacitates Q with a second wound.
+gm dice 9 9 0 2 9 9
+A fire Q aimed smg
+expect wounds Q 1
+gm dice 9 9 0 2 9 9
+B fire Q aimed rifle
+expect enemy Q incapacitated
+A done
+B done
+expect mode operations
+undo
+expect mode rounds

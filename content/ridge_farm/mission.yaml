@@ -1,0 +1,57 @@
+# Ridge Farm -- mission card + briefing (original content, not from any published game).
+id: ridge_farm
+title: Ridge Farm
+map: ridge_farm
+briefing: >
+  Two scouts probe the farm track toward the ridge east of the woods.
+  Enter from any west-edge hex (column A). Reach the ridge road (E3) and
+  find out what is up there.
+squad: squad.yaml
+activation_levels: {1: 3, 2: 1}     # per Condition (5/8)
+start_condition: 1
+
+# Mission Card. One block per Condition.
+#   entry:  what a Paragraph Check finds when a Friendly soldier/stack enters the hex.
+#           none | event | {para: N} | {para: N, sighting: S}
+#   move:   Enemy Movement Reference (red slot), used only when an Enemy moves.
+#           <hex label> | {para: N} | exit
+#   Missing hex => entry: none, move: none (Enemy movement ends in that hex).
+# rand_event: Event Check column, keyed by the 2-dice sum (0-18). Missing => none.
+conditions:
+  1:
+    hexes:
+      B2: {entry: event}
+      B4: {entry: event}
+      C2: {entry: event}
+      C3: {move: D3}
+      C4: {entry: {para: 102, sighting: 1}, move: D4}
+      D1: {move: E1}
+      D2: {entry: {para: 106}, move: E2}
+      D3: {entry: {para: 103}, move: E3}
+      D4: {entry: {para: 107}, move: E4}
+      E1: {move: {para: 811}}
+      E2: {entry: {para: 105, sighting: 2}, move: E1}
+      E3: {entry: {para: 105, sighting: 2}, move: F3}
+      E4: {move: F4}
+      F1: {move: exit}
+      F2: {move: F1}
+      F3: {entry: {para: 108}, move: exit}
+      F4: {move: F3}
+    rand_event:
+      2: {para: 101}
+      9: {para: 106}
+      13: {para: 101}
+  2:
+    hexes:
+      D2: {entry: event}
+      E3: {entry: {para: 109}}
+      E1: {move: {para: 811}}
+      E2: {move: E1}
+      F1: {move: exit}
+    rand_event:
+      4: {para: 101}
+      12: {para: 101}
+
+victory:
+  exit_edge: east_exit
+  text: "Any active Friendly soldier exits from an east-edge hex while in Condition 2: mission accomplished."

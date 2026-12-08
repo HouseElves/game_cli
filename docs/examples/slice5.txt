@@ -1,0 +1,84 @@
+# PLAYTHROUGH A — Ridge Farm, "the helmet on the ridge"
+# The worked example. It drives the red (xfail) test suite.
+#
+# Format (SPEC 8.4):
+#   - The dice BANK comes first and is consumed strictly in SPEC 6.6 order.
+#   - Scripts run in manual-dice mode: when the bank runs dry, the engine suspends (NeedDice).
+#   - `expect ...` is an assertion. `! <command>` must be REJECTED, with no state change.
+#
+# Bank, in consumption order (13 dice; one more is supplied live with `roll` at the end):
+#   1 1   B4 Event Check (sum 2 -> para 101)
+#   2     A's PC Check at D3 (para 103; PC 5, mod -1 -> 4): success -> 104
+#   1     Round 1 awareness: B (only B can see E2)
+#   7 4   Round 1 initiative: Friendly 7, Enemy 4 (advantage already Friendly via 104)
+#   5     Round 1, Enemy slot one/disadvantage: Action Number (first turn -> 802 regardless)
+#   3     Round 2 awareness: A
+#   3 3   Round 2 Event phase (sum 6 -> none)
+#   9 8   Round 2 initiative: Friendly 9, Enemy 8 -> Friendly advantage
+#   6     Round 2, Enemy slot two/disadvantage pass 1: Action Number (S column -> 804 evade)
+#   -     Round 2, pass 2 Enemy die: deliberately NOT banked -> supplied with `roll 9`
+
+load ridge_farm
+gm dice 1 1 2 1 7 4 5 3 3 3 9 8 6
+expect dice_remaining 13
+squad load
+expect mode setup
+
+# --- Operations ---------------------------------------------------------------
+A enter A3
+B enter A4
+expect mode operations
+expect at A A3
+expect stance A stand
+
+B move 3                    # A4 -> B4 (woods): Event Check -> 101
+expect para_read 101
+expect event_marker B4
+
+B move 2                    # B4 -> C4: [s1] 102
+expect sighting 1
+
+A move 3 2 3                # A3 -> B3 -> C3 -> D3: 103 -> PC success -> 104 -> Rounds
+expect para_read 104
+expect sighting 2
+expect mode rounds
+expect round 1
+expect enemy Q active at E2 stance crouch
+expect vp 1
+
+# --- Round 1 ------------------------------------------------------------------
+# Awareness: only B (C4) can see E2. A (D3) is cut off by brush D2 and the crest E2|E3.
+expect aware B
+expect unaware A
+expect advantage friendly
+expect ar B one advantage
+expect ar Q one disadvantage
+
+B fire Q                    # stub: LOS C4-E2 is clear
+expect log fire_declared B Q
+# Q's slot runs automatically: first turn uses 802 -> already crouching, fires at B.
+expect log fire_declared Q B
+
+# --- Round 2 ------------------------------------------------------------------
+expect round 2
+expect aware A
+expect advantage friendly
+expect ar A two advantage
+expect ar B two advantage
+expect ar Q two disadvantage
+
+A move 2                    # D3 -> E3. Entry [s2] 105 suppressed (sighting 2 occurred).
+expect at A E3
+expect not para_read_this_round 105
+B stance prone
+B done
+
+# Q (Action Number 6): adjacent to A at E3 -> S column -> 804 evade.
+# Stand (free), E2 -> E1 (woods, 2 MP), still seen by B -> ref para 811 -> F1 (1 MP).
+# At F1 unseen by A (F2 is higher than both) and by B -> lie prone (paid, 1 MP).
+expect enemy Q at F1 stance prone
+expect mp_spent Q 4
+
+A done
+B done
+expect pending_dice 1       # bank empty; Q's pass-2 Action Number is needed

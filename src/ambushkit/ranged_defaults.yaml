@@ -1,0 +1,37 @@
+# Owner-supplied simplified game mechanics; not a transcription of a commercial rulebook.
+# Source: ranged.txt, authorized by the owner for this local development slice.
+# Starting inventory and road terrain are provisional integration defaults.
+default_clips: 3
+aliases: {rifle: semi, bar: BAR}
+weapons:
+  pistol:
+    bands: [3, 5, 20]
+    automatic: false
+    damage: [panic, panic, panic, wound, wound, wound, wound, wound, incapacitate, kill]
+  semi:
+    bands: [6, 14, null]
+    automatic: false
+    damage: [panic, panic, wound, wound, wound, wound, incapacitate, incapacitate, incapacitate, kill]
+  smg:
+    bands: [4, 9, null]
+    automatic: true
+    damage: [panic, panic, wound, wound, wound, incapacitate, incapacitate, incapacitate, kill, kill]
+  BAR:
+    bands: [9, 16, null]
+    automatic: true
+    damage: [panic, wound, wound, wound, incapacitate, incapacitate, incapacitate, kill, kill, kill]
+hit_by_range: [8, 6, 5, 4, 3]
+terrain: {clear: 1, open: 1, road: 1, brush: 0, rough: -1, woods: -2}
+stances: {stand: 0, crouch: -1, prone: -2}
+prone_in_brush: -3
+wounded_modifier: -1
+snap_modifier: -2
+jam_percent: {aimed: 5, snap: 5, automatic_snap: 10}
+depletion_percent: {automatic: 50, other: 25}
+clear_jam:
+  -3: [clear, clear, break, break, break, break, break, break, break, break]
+  -2: [clear, clear, jam, jam, jam, jam, break, break, break, break]
+  -1: [clear, clear, clear, clear, jam, jam, jam, jam, break, break]
+  0: [clear, clear, clear, clear, clear, clear, jam, jam, break, break]
+  1: [clear, clear, clear, clear, clear, clear, jam, jam, jam, break]
+  2: [clear, clear, clear, clear, clear, clear, clear, clear, jam, break]

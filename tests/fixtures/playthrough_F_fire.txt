@@ -1,0 +1,67 @@
+# PLAYTHROUGH F — stand-in fire combat (G13). Given to the model.
+# Setup uses gm commands to get straight to a firefight. Format as SPEC 8.4.
+#
+# Bank, in consumption order (12 dice):
+#   1 2   Round 1 awareness: A (PC 5) aware, B (PC 3) aware -- both can see E2
+#   9 5   initiative: Friendly 9, Enemy 5 (advantage also fixed Friendly by `gm rounds`)
+#   7     A fires at Q: Fire Number 5 -> 7 misses (no damage die)
+#   2 3   B fires at Q: Fire Number 3 -> 2 hits; damage 3 -> wound (Q: 1 wound, DS 1)
+#   4     Enemy slot one/disadvantage: Action Number (first turn -> 802)
+#   0 2   Q fires at A (closest): Fire Number 3 -> 0 hits; damage 2 -> wound (A: 1 wound, DS 2)
+#   4 8   A fires at Q (pass 2): Fire Number 4 -> 4 hits (boundary); damage 8 -> kill
+
+load ridge_farm
+rules fire standin
+gm dice 1 2 9 5 7 2 3 4 0 2 4 8
+squad load
+A enter A3
+B enter A4
+gm place A C2
+gm place B C4               # woods
+gm activate 7 E2 crouch
+gm sighting 2
+gm rounds friendly
+expect mode rounds
+expect vp 1
+
+# --- Round 1 ------------------------------------------------------------------
+expect aware A
+expect aware B
+expect ar A two advantage
+expect ar B two advantage
+expect ar Q one disadvantage
+
+# A: smg, range 2 -> base 5; WS +1; target crouching -1 => 5. Roll 7: miss.
+A fire Q
+expect log fire_resolved A Q 5 7 miss
+expect log_count damage_rolled 0
+
+# B: rifle, range 3 -> base 4; WS 0; crouching -1 => 3. Roll 2: hit. Damage 3: wound.
+B fire Q
+expect log fire_resolved B Q 3 2 hit
+expect log damage_rolled Q 3 wound
+expect wounds Q 1
+expect enemy Q active at E2 stance crouch
+
+# Q's slot (Action Number 4) runs automatically: first turn -> 802 -> crouch (no-op),
+# fire at the closest Friendly in sight: A (range 2) beats B (range 3).
+# Rifle base 4; WS 0; Q has 1 wound -1; A standing in clear => 3. Roll 0: hit. Damage 2: wound.
+expect log fire_resolved Q A 3 0 hit
+expect wounds A 1
+
+# Pass 2. A: 5 +1 WS -1 crouching -1 own wound => 4. Roll 4: hit (<= is inclusive). Damage 8: kill.
+A fire Q
+expect log fire_resolved A Q 4 4 hit
+expect log damage_rolled Q 8 kill
+expect enemy Q killed
+! B fire Q                  # target no longer active
+B done
+
+# End of Round 1: no active Enemies -> Rounds end.
+expect mode operations
+expect unaware A
+expect wounds A 1
+expect dice_remaining 0
+undo                        # undo B's `done` -> back inside Round 1, pass 2, B to act
+expect mode rounds
+expect enemy Q killed

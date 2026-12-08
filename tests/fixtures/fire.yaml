@@ -1,0 +1,20 @@
+# G13 stand-in fire fixtures (SPEC §14, tables.yaml `fire`). Never edit expectations.
+# fire_number cases: compute the Fire Number from the context, then check hit/miss for each roll.
+fire_number:
+  - {weapon: smg,   ws: 1, range: 1, target_stance: stand,  target_terrain: clear, shooter_wounds: 0, expect: 6,  hits: [0, 6], misses: [7, 9]}
+  - {weapon: smg,   ws: 1, range: 2, target_stance: crouch, target_terrain: clear, shooter_wounds: 0, expect: 5,  hits: [5], misses: [6]}
+  - {weapon: smg,   ws: 1, range: 3, target_stance: stand,  target_terrain: clear, shooter_wounds: 0, expect: 4,  hits: [4], misses: [5]}   # second band; range 3 is not "beyond 3"
+  - {weapon: smg,   ws: 1, range: 4, target_stance: stand,  target_terrain: clear, shooter_wounds: 0, expect: 3,  hits: [3], misses: [4]}   # second band + long range
+  - {weapon: rifle, ws: 0, range: 3, target_stance: crouch, target_terrain: clear, shooter_wounds: 0, expect: 3,  hits: [3], misses: [4]}
+  - {weapon: rifle, ws: 0, range: 1, target_stance: stand,  target_terrain: road,  shooter_wounds: 0, expect: 4,  hits: [4], misses: [5]}   # road is not blocking terrain
+  - {weapon: rifle, ws: 0, range: 5, target_stance: prone,  target_terrain: woods, shooter_wounds: 1, expect: -1, hits: [0], misses: [1, 2]} # 0 always hits
+  - {weapon: smg,   ws: 5, range: 1, target_stance: stand,  target_terrain: clear, shooter_wounds: 0, expect: 10, hits: [0, 8], misses: [9]}  # 9 always misses
+  - {weapon: rifle, ws: 0, range: 2, target_stance: stand,  target_terrain: brush, shooter_wounds: 2, expect: 1,  hits: [1], misses: [2]}
+
+# damage cases: target state before, damage die, expected outcome.
+damage:
+  - {ds: 1, wounds: 0, die: 3, expect: {outcome: wound, wounds: 1, killed: false}}
+  - {ds: 1, wounds: 1, die: 5, expect: {outcome: wound, wounds: 1, killed: true}}   # a wound past DS kills
+  - {ds: 2, wounds: 1, die: 0, expect: {outcome: wound, wounds: 2, killed: false}}
+  - {ds: 2, wounds: 0, die: 6, expect: {outcome: kill,  wounds: 0, killed: true}}
+  - {ds: 1, wounds: 0, die: 9, expect: {outcome: kill,  wounds: 0, killed: true}}

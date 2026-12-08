@@ -1,0 +1,32 @@
+# LOS fixtures for Ridge Farm. Generated from an independent reference implementation;
+# reasons are informative, 'expect' is normative. LOS is reciprocal: tests must check both directions.
+# Do NOT edit expectations to make tests pass -- report disagreements in TURN_REPORT.md instead.
+cases:
+  - {from: A3, to: F3, expect: clear}  # Baseline: straight down the road; E3 is level 2 but not higher than both ends
+  - {from: A4, to: D4, expect: blocked}  # Same level, LOS runs THROUGH woods B4/C4
+  - {from: A5, to: C4, expect: blocked}  # Same level, intervening woods B4
+  - {from: A3, to: C4, expect: clear}  # Into a woods hex is fine, just not through it
+  - {from: A4, to: C4, expect: clear}  # Graze: line bisects B3|B4; only B4 blocks -> not blocked (8/1)
+  - {from: A5, to: E5, expect: blocked}  # Graze where BOTH nudged lines hit woods -> blocked
+  - {from: A2, to: E2, expect: clear}  # Graze across levels: one side hits brush B2 adjacent to A2, other side clear -> clear
+  - {from: A3, to: E2, expect: blocked}  # Different levels: brush B2 adjacent to the low spotter blocks
+  - {from: E2, to: A4, expect: clear}  # High spotter looks over valley woods (not adjacent to either end); embankment D2|E2 touches the high hex -> clear
+  - {from: D4, to: F2, expect: blocked}  # Embankment E3|E4 is above the low hex and NOT adjacent to the high hex -> blocked
+  - {from: D3, to: F2, expect: clear}  # Plain slope (road cut D3|E3) never blocks; E3 not higher than both
+  - {from: D2, to: F2, expect: blocked}  # Graze; both nudged lines cross an embankment not adjacent to F2 -> blocked
+  - {from: E2, to: E4, expect: blocked}  # Crest always blocks
+  - {from: D4, to: E2, expect: blocked}  # Crest E2|E3 blocks a climb toward the ridge
+  - {from: E3, to: E2, expect: blocked}  # Adjacent across a crest: blocked (yet S-column self-preservation still applies, 6/8)
+  - {from: E2, to: B6, expect: clear}  # Graze: one side crosses crest E2|E3, other crosses embankment adjacent to E2 -> clear (INTERPRETATION, see SPEC)
+  - {from: F1, to: F3, expect: blocked}  # F2 (level 3) is higher than both ends
+  - {from: A1, to: F1, expect: blocked}  # Woods E1 adjacent to the HIGH spotter at its level blocks
+  - {from: C1, to: E1, expect: clear}  # Along the map edge; off-map slivers never block -> clear
+  - {from: B3, to: F4, expect: blocked}  # Woods C4 adjacent to the low spotter blocks
+  - {from: C4, to: E1, expect: clear}  # Low spotter sees up to ridge woods over plain slope
+  - {from: C4, to: F1, expect: blocked}  # Blocked (embankment / crest), the Enemy's hiding spot in the acceptance script
+  - {from: E3, to: F1, expect: blocked}  # F2 higher than both
+  - {from: A3, to: F4, expect: clear}  # LITERAL 8/2: woods C4 is mid-line but adjacent to neither end of a cross-level LOS -> clear. Andrew to confirm.
+fans:   # complete set of hexes visible FROM the key hex (excluding itself)
+  A3: [A1, A2, A4, A5, A6, B1, B2, B3, B4, C3, C4, D3, E3, F3, F4]
+  E2: [A1, A2, A4, A6, B1, B2, B3, B6, C1, C2, C4, D1, D2, E1, F1, F2]
+  C4: [A3, A4, B2, B3, B4, C1, C2, C3, C5, D1, D2, D3, D4, D5, E1, E2, E3, E4, E5, E6, F2, F3, F4]

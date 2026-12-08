@@ -1,0 +1,79 @@
+# Ridge Farm paragraphs (original content). Each paragraph = display text + effects script.
+# Effects are executed in order. A paragraph with `effects: manual` is shown and the engine
+# waits for `gm ...` commands (the escape hatch). See SPEC.md section 7 for the verb list.
+#
+# A `sighting` on the paragraph means: when this paragraph is READ, mark that sighting as occurred.
+# (Suppression of already-occurred sightings happens at lookup time, from the Mission Card ref.)
+
+mission:
+  101:
+    text: "Artillery rumbles far to the east. Nothing else happens."
+    effects: []
+  102:
+    sighting: 1
+    text: "Fresh boot prints in the mud, heading east toward the ridge."
+    effects: []
+  103:
+    text: "Conduct PC Check (-1). If successful, see 104. If it fails, conduct an Activation Check: if successful, see 105."
+    effects:
+      - pc_check: {mod: -1, success: [{goto: 104}], fail: [{activation_check: {mod: 0, success: [{goto: 105}]}}]}
+  104:
+    sighting: 2
+    text: "Something glints on the ridge: a helmet. Activate Enemy 7 in hex E2, crouching. Commence Rounds. Friendly advantage."
+    effects:
+      - activate: {enemy: 7, hex: E2, stance: crouch}
+      - commence_rounds: {advantage: friendly}
+  105:
+    sighting: 2
+    text: "A rifle cracks from the ridge! Activate Enemy 7 in hex E2, crouching. Commence Rounds. Enemy advantage. Enemy 7 receives two turns this Round."
+    effects:
+      - activate: {enemy: 7, hex: E2, stance: crouch}
+      - commence_rounds: {advantage: enemy, turns: {7: 2}}
+  106:
+    text: "Conduct Activation Check (+1). If successful, see 105."
+    effects:
+      - activation_check: {mod: 1, success: [{goto: 105}]}
+  107:
+    text: "An abandoned farm cart lies on its side in the ditch. Nothing else."
+    effects: []
+  108:
+    text: "The ridge road is clear as far as you can see. Go to Condition 2."
+    effects:
+      - condition: 2
+  109:
+    text: "From the ridge you can see the farmhouse beyond, quiet and empty. Get word back: exit any soldier off the east edge."
+    effects: []
+
+enemy_action:
+  801:
+    text: "Run: stand (free stance change) and move using Mission Card references. If an active Friendly soldier is in sight at the end of movement, crouch if a free stance change is available."
+    effects:
+      - stance: {to: stand}
+      - move_via_card: {mode: run}
+      - if_friendly_in_sight: {then: [{stance: {to: crouch, free_only: true}}]}
+  802:
+    text: "Crouch, then fire at the closest active Friendly soldier in sight. If none is in sight, do nothing further."
+    effects:
+      - stance: {to: crouch}
+      - fire: {target: closest_in_sight}
+  803:
+    text: "Lie prone. Do nothing else this turn."
+    effects:
+      - stance: {to: prone}
+  804:
+    text: "Evade: stand and move using Mission Card references until out of sight of all active Friendly soldiers, then lie prone. If out of Friendly sight at the end of the Round, remove him from the map and go to Condition 2."
+    effects:
+      - stance: {to: stand}
+      - move_via_card: {mode: evade}
+      - if_friendly_in_sight: {else: [{stance: {to: prone}}]}
+      - at_end_of_round_if_unseen: [{remove_enemy: self}, {condition: 2}]
+  805:
+    text: "If any active Friendly soldier is in sight, act as 802. Otherwise act as 801."
+    effects:
+      - if_friendly_in_sight: {then: [{goto: 802}], else: [{goto: 801}]}
+
+enemy_move:
+  811:
+    text: "If moving evasively, move to F1. Otherwise movement ends here."
+    effects:
+      - if_mode: {evade: [{move_to: F1}], else: [{end_movement: true}]}

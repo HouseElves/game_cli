@@ -1,0 +1,22 @@
+# Synthetic Ridge Farm: demonstrate partial forced bank, suspend, continue, undo.
+load ridge_farm
+squad load
+A enter A3
+B enter A4
+gm dice 1
+B move 3 2
+expect at B B4
+expect pending_dice 1
+expect dice_remaining 0
+roll 1
+expect para_read 101
+expect at B C4
+expect sighting 1
+undo
+expect at B A4
+expect dice_remaining 1
+expect not para_read 101
+B move 3 2
+roll 1
+expect at B C4
+expect sighting 1

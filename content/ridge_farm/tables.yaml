@@ -1,0 +1,54 @@
+# STAND-IN tables. The real versions live on the game's chart screen; these are placeholders
+# with the same shape so the engine is data-driven. Replace freely; the engine must not hardcode them.
+
+terrain:
+  # mp: cost for a STANDING soldier to enter. blocks_los: blocking hex terrain (8/2).
+  clear: {mp: 1, blocks_los: false}
+  road:  {mp: 1, blocks_los: false}
+  brush: {mp: 2, blocks_los: true}
+  woods: {mp: 2, blocks_los: true}
+  rough: {mp: 3, blocks_los: true}
+
+hexsides:
+  # extra MP added to the hex cost when crossing (7/3). uphill_only: only when entering the higher hex.
+  embankment: {mp: 1, uphill_only: true}
+  crest: {mp: 0}
+
+stance_change_mp: 1          # cost of each stance change beyond the one free change per turn (7/3)
+crawl: all_mpa               # a crouching soldier crawls exactly one hex using his whole MPA (7/3)
+
+# Action Round placement (stand-in for the AR Track). Indexed by soldier IN, then by his side's
+# initiative die. Results: two | one | panic. Panic (prototype): no turns this Round.
+ar_track:
+  0: {two: [],          one: ["4-9"], panic: ["0-3"]}
+  1: {two: ["9"],       one: ["3-8"], panic: ["0-2"]}
+  2: {two: ["8-9"],     one: ["2-7"], panic: ["0-1"]}
+  3: {two: ["7-9"],     one: ["1-6"], panic: ["0"]}
+  4: {two: ["6-9"],     one: ["0-5"], panic: []}
+  5: {two: ["5-9"],     one: ["0-4"], panic: []}
+
+# Order in which AR spaces act within a Round. A 'two' soldier acts in pass 1 and again in pass 2.
+turn_order:
+  - {space: two, half: advantage}
+  - {space: two, half: disadvantage}
+  - {space: one, half: advantage}
+  - {space: one, half: disadvantage}
+  - {space: two, half: advantage, pass: 2}
+  - {space: two, half: disadvantage, pass: 2}
+
+# STAND-IN fire combat (G13). Original placeholder mechanics, not any published table.
+# Fire Number = weapon base (first band whose max_range >= range) + shooter WS + modifiers.
+# Roll 1 die: hit iff roll <= Fire Number; 0 always hits, 9 always misses.
+# On a hit, roll 1 damage die. A wound adds 1 to the target's wounds; a soldier whose wounds
+# would exceed his DS is killed instead.
+fire:
+  resolver: stub               # stub | standin   (CLI: `rules fire standin`)
+  weapons:
+    rifle: [{max_range: 99, base: 4}]
+    smg:   [{max_range: 2, base: 5}, {max_range: 99, base: 3}]
+  modifiers:
+    target_stance: {stand: 0, crouch: -1, prone: -2}
+    target_in_blocking_terrain: -1
+    long_range: {beyond: 3, mod: -1}
+    shooter_wounded: -1        # per wound
+  damage: {"0-5": wound, "6-9": kill}

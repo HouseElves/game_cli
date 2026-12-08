@@ -1,0 +1,40 @@
+# Ridge Farm -- 6x6 prototype map (original content).
+# Geometry: flat-top hexes, odd-q offset: columns B, D, F sit half a hex LOWER than A, C, E.
+# Labels: column letter A-F (west->east) + row 1-6 (north->south). A1 is the NW corner.
+# Directions (clockwise from north): 1=N 2=NE 3=SE 4=S 5=SW 6=NW
+id: ridge_farm
+orientation: flat_top
+offset: odd_q
+cols: ABCDEF
+rows: 6
+default_terrain: clear
+default_elevation: 1
+hexes:   # only non-default hexes listed
+  D1: {terrain: clear, elevation: 2}
+  E1: {terrain: woods, elevation: 2}
+  F1: {terrain: clear, elevation: 2}
+  B2: {terrain: brush, elevation: 1}
+  D2: {terrain: brush, elevation: 1}
+  E2: {terrain: clear, elevation: 2}
+  F2: {terrain: clear, elevation: 3}
+  A3: {terrain: road, elevation: 1}
+  B3: {terrain: road, elevation: 1}
+  C3: {terrain: road, elevation: 1}
+  D3: {terrain: road, elevation: 1}
+  E3: {terrain: road, elevation: 2}
+  F3: {terrain: clear, elevation: 2}
+  B4: {terrain: woods, elevation: 1}
+  C4: {terrain: woods, elevation: 1}
+  F4: {terrain: woods, elevation: 2}
+  C5: {terrain: woods, elevation: 1}
+  E5: {terrain: rough, elevation: 1}
+  A6: {terrain: rough, elevation: 1}
+hexsides:  # key = the two hex labels, alphabetical, joined by '|'
+  D2|E2: embankment
+  D2|E3: embankment
+  E2|E3: crest
+  E3|E4: embankment
+  E4|F4: embankment
+edges:
+  friendly_entry: [A1, A2, A3, A4, A5, A6]     # west edge
+  east_exit: [F1, F2, F3, F4, F5, F6]
